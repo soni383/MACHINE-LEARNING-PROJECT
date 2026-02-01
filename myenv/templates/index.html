@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 50px;
+            background-color: #f0f2f5;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        /* The "Check Box" / Text Input area */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #4CAF50;
+        }
+        
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            border-radius: 5px;
+            color: #155724;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>🎬 Movie Recommender</h2>
+
+    <form action="/predict" method="post">
+        <div class="input-group">
+            <label for="movie">Type your movie name:</label>
+            <br><br>
+            <input type="text" id="movie" name="movie_name" placeholder="Enter movie title here..." required>
+        </div>
+        <input type="submit" value="Get Recommendations">
+    </form>
+
+    
+    <div class="result">
+            {% if searched_movie %}
+                <strong>Recommendations for "{{ searched_movie }}":</strong>
+                <ul style="list-style:none; padding:0; margin-top:10px;">
+                    {% for movie in recommendations %}
+                        <li style="background:#fff;border-radius:6px;padding:8px;margin:6px 0;text-align:left;">{{ movie }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if error %}
+                <p style="color:red; margin-top:10px;">{{ error }}</p>
+            {% endif %}
+        </div>
+    
+</div>
+
+</body>
+</html>
